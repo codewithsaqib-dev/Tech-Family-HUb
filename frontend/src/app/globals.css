@@ -1,0 +1,591 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* #5 light mode (Fix List 2). Dark is the default; the light set is used when the visitor picks it with
+     the sun / moon switch (html.theme-light), or, before they choose, when their phone or laptop is set to light. */
+  :root {
+    --c-white: 255 255 255;
+    --c-midnight: 11 17 32;
+    --c-midnight-deep: 8 13 26;
+    --c-card: 17 26 46;
+    --c-card-hi: 22 33 58;
+    --c-electric: 59 130 246;
+    --c-sunset: 255 122 61;
+    --c-sunset-hover: 255 143 92;
+    --c-ink: 226 232 240;
+    --c-muted: 148 163 184;
+    --c-line: 255 255 255;
+    --c-success: 52 211 153;
+    --c-danger: 248 113 113;
+    --g-glass: linear-gradient(160deg, rgba(30, 41, 66, 0.55) 0%, rgba(17, 26, 46, 0.85) 55%, rgba(13, 20, 37, 0.95) 100%);
+    --g-cta: linear-gradient(100deg, #183a7a 0%, #142b5c 45%, #111a2e 100%);
+    --g-warn: linear-gradient(100deg, rgba(255, 122, 61, 0.12) 0%, rgba(17, 26, 46, 0.9) 60%);
+    --g-orb: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(37, 99, 235, 0.1) 45%, rgba(11, 17, 32, 0) 70%);
+    --sh-card: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    --sh-card-hover: 0 18px 40px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(59, 130, 246, 0.18);
+    --date-icon-filter: var(--date-icon-filter);
+    color-scheme: dark;
+  }
+
+  html.theme-light {
+    --c-white: 15 23 42;
+    --c-midnight: 244 246 251;
+    --c-midnight-deep: 255 255 255;
+    --c-card: 255 255 255;
+    --c-card-hi: 248 250 252;
+    --c-electric: 37 99 235;
+    --c-sunset: 234 88 12;
+    --c-sunset-hover: 249 115 22;
+    --c-ink: 30 41 59;
+    --c-muted: 71 85 105;
+    --c-line: 15 23 42;
+    --c-success: 4 120 87;
+    --c-danger: 220 38 38;
+    --g-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.98) 100%);
+    --g-cta: linear-gradient(100deg, #dbeafe 0%, #e6efff 45%, #f8fafc 100%);
+    --g-warn: linear-gradient(100deg, rgba(234, 88, 12, 0.1) 0%, rgba(255, 255, 255, 0.96) 60%);
+    --g-orb: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0.06) 45%, rgba(244, 246, 251, 0) 70%);
+    --sh-card: 0 10px 30px -16px rgba(15, 23, 42, 0.18);
+    --sh-card-hover: 0 18px 40px -18px rgba(15, 23, 42, 0.26), 0 0 0 1px rgba(37, 99, 235, 0.2);
+    --date-icon-filter: none;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: light) {
+    html:not(.theme-dark) {
+    --c-white: 15 23 42;
+    --c-midnight: 244 246 251;
+    --c-midnight-deep: 255 255 255;
+    --c-card: 255 255 255;
+    --c-card-hi: 248 250 252;
+    --c-electric: 37 99 235;
+    --c-sunset: 234 88 12;
+    --c-sunset-hover: 249 115 22;
+    --c-ink: 30 41 59;
+    --c-muted: 71 85 105;
+    --c-line: 15 23 42;
+    --c-success: 4 120 87;
+    --c-danger: 220 38 38;
+    --g-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.98) 100%);
+    --g-cta: linear-gradient(100deg, #dbeafe 0%, #e6efff 45%, #f8fafc 100%);
+    --g-warn: linear-gradient(100deg, rgba(234, 88, 12, 0.1) 0%, rgba(255, 255, 255, 0.96) 60%);
+    --g-orb: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0.06) 45%, rgba(244, 246, 251, 0) 70%);
+    --sh-card: 0 10px 30px -16px rgba(15, 23, 42, 0.18);
+    --sh-card-hover: 0 18px 40px -18px rgba(15, 23, 42, 0.26), 0 0 0 1px rgba(37, 99, 235, 0.2);
+    --date-icon-filter: none;
+    color-scheme: light;
+    }
+  }
+
+  html {
+    @apply scroll-smooth bg-midnight;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply min-h-screen bg-midnight font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-white;
+  }
+
+  ::selection {
+    @apply bg-electric/40 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-electric ring-offset-2 ring-offset-midnight;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: var(--date-icon-filter);
+    cursor: pointer;
+  }
+
+  select option {
+    @apply bg-card text-ink;
+  }
+}
+
+@layer components {
+  /* ---------- Layout ---------- */
+  .section {
+    @apply py-10 md:py-12;
+  }
+
+  .section-title {
+    @apply font-heading text-2xl font-bold text-white md:text-[1.75rem];
+  }
+
+  .hero-title {
+    @apply font-heading text-[2.25rem] font-bold leading-[1.1] text-white sm:text-5xl md:text-[3.25rem];
+  }
+
+  .hero-text {
+    @apply text-base leading-relaxed text-ink/90 md:text-[1.05rem];
+  }
+
+  /* ---------- Cards ---------- */
+  .glass-card {
+    @apply rounded-card border border-line bg-glass shadow-card;
+  }
+
+  .card-lift {
+    @apply transition duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-line-strong hover:shadow-card-hover;
+  }
+
+  .cta-strip {
+    @apply rounded-card border border-electric/25 bg-cta shadow-card;
+  }
+
+  .warning-card {
+    @apply rounded-card border border-sunset/40 bg-warn shadow-card;
+  }
+
+  /* ---------- Icon tiles (flat 2D) ---------- */
+  .icon-tile {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-tile border;
+  }
+
+  .icon-tile-blue {
+    @apply border-electric/30 bg-electric/10 text-electric;
+  }
+
+  .icon-tile-orange {
+    @apply border-sunset/35 bg-sunset/10 text-sunset;
+  }
+
+  .icon-tile-lg {
+    @apply h-11 w-11;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-tile px-5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-sm {
+    @apply min-h-11 px-4 text-[13px];
+  }
+
+  .btn-lg {
+    @apply min-h-12 px-6 text-[15px];
+  }
+
+  .btn-primary {
+    @apply bg-primary text-snow shadow-glow-blue hover:bg-primary-hover;
+  }
+
+  .btn-join {
+    @apply bg-sunset text-night shadow-glow-orange hover:bg-sunset-hover;
+  }
+
+  .btn-outline {
+    @apply border border-line-strong bg-transparent text-white hover:border-electric/60 hover:bg-white/5;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-ink hover:bg-white/5;
+  }
+
+  .btn-danger {
+    @apply border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20;
+  }
+
+  /* ---------- Chips, tags, badges ---------- */
+  .chip {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white/[0.02] px-3.5 text-[13px] font-medium text-ink transition hover:border-electric/50 hover:text-white sm:min-h-10;
+  }
+
+  .chip-active {
+    @apply border-primary bg-primary text-snow shadow-glow-blue hover:border-primary;
+  }
+
+  .chip-static {
+    @apply hover:border-line hover:text-ink;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line bg-white/[0.02] px-2.5 py-1 text-xs text-ink/90;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium;
+  }
+
+  .badge-verified {
+    @apply bg-sunset/15 text-sunset;
+  }
+
+  .badge-blue {
+    @apply bg-electric/15 text-electric;
+  }
+
+  .badge-success {
+    @apply bg-success/15 text-success;
+  }
+
+  .badge-danger {
+    @apply bg-danger/15 text-danger;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full bg-sunset/15 px-2.5 py-1 text-xs font-medium text-sunset;
+  }
+
+  /* ---------- Forms ---------- */
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink;
+  }
+
+  .input {
+    @apply block min-h-11 w-full rounded-tile border border-line bg-midnight-deep/70 px-4 text-sm text-ink transition placeholder:text-muted focus:border-electric focus:outline-none focus:ring-2 focus:ring-electric/30 aria-[invalid=true]:border-danger/70;
+  }
+
+  .textarea {
+    @apply min-h-32 py-3;
+  }
+
+  .select {
+    @apply appearance-none pr-10;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs text-danger;
+  }
+
+  .field-hint {
+    @apply mt-1.5 text-xs text-muted;
+  }
+
+  .check {
+    @apply h-[18px] w-[18px] shrink-0 cursor-pointer appearance-none rounded-[5px] border border-line-strong bg-midnight-deep transition checked:border-primary checked:bg-primary;
+  }
+
+  .radio {
+    @apply h-[18px] w-[18px] shrink-0 cursor-pointer appearance-none rounded-full border border-line-strong bg-midnight-deep transition checked:border-[5px] checked:border-primary checked:bg-snow;
+  }
+
+  .check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 12px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Honeypot: off-screen for people, still in the DOM for bots. */
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* ---------- Navigation ---------- */
+  .nav-link {
+    @apply relative inline-flex min-h-11 items-center text-sm text-ink transition hover:text-white;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute bottom-2 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-electric transition-transform duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    @apply scale-x-100;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply text-electric;
+  }
+
+  .text-link {
+    @apply text-electric underline-offset-4 hover:underline;
+  }
+
+  /* ---------- Hero orbit ---------- */
+  .orbit-ring {
+    @apply absolute rounded-full border border-electric/40;
+  }
+
+  .orbit-core {
+    @apply absolute rounded-full bg-primary shadow-[0_0_60px_10px_rgba(37,99,235,0.45)];
+  }
+
+  .floating-label {
+    @apply absolute flex items-center gap-2.5 rounded-xl border border-line bg-card/80 py-2 pl-2 pr-3.5 text-xs font-semibold text-white shadow-card backdrop-blur-md sm:text-[13px];
+  }
+
+  /* ---------- Tables (dashboard) ---------- */
+  .data-table {
+    @apply w-full min-w-[640px] text-left text-sm;
+  }
+
+  .data-table th {
+    @apply border-b border-line px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+
+  .data-table td {
+    @apply border-b border-line/60 px-4 py-3 align-top text-ink;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-tile bg-white/5;
+  }
+}
+
+@layer utilities {
+  .animation-delay-1 {
+    animation-delay: -2s;
+  }
+
+  .animation-delay-2 {
+    animation-delay: -4s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Phase 3 ---------- */
+@layer components {
+  /* #23 profile completeness and other progress bars (no inline widths). */
+  .progress {
+    @apply h-2.5 w-full appearance-none overflow-hidden rounded-full bg-white/10;
+  }
+  .progress::-webkit-progress-bar {
+    @apply rounded-full bg-white/10;
+  }
+  .progress::-webkit-progress-value {
+    @apply rounded-full bg-electric;
+  }
+  .progress::-moz-progress-bar {
+    @apply rounded-full bg-electric;
+  }
+  .prose-body p {
+    @apply mb-3;
+  }
+  .prose-body h2 {
+    @apply mb-2 mt-6 font-heading text-lg font-semibold text-white;
+  }
+  .prose-body h3 {
+    @apply mb-2 mt-5 font-heading text-base font-semibold text-white;
+  }
+  .prose-body ul {
+    @apply mb-3 list-disc pl-5;
+  }
+  .prose-body ol {
+    @apply mb-3 list-decimal pl-5;
+  }
+  .prose-body a {
+    @apply text-electric underline;
+  }
+  .prose-body code {
+    @apply rounded bg-white/10 px-1 py-0.5 text-[0.9em];
+  }
+  .prose-body pre {
+    @apply mb-3 overflow-x-auto rounded-tile bg-black/40 p-3 text-sm;
+  }
+}
+
+/* 35-8: "Download PDF" prints only the resume page. */
+@media print {
+  body.printing-resume * {
+    visibility: hidden;
+  }
+  body.printing-resume #resume-sheet,
+  body.printing-resume #resume-sheet * {
+    visibility: visible;
+  }
+  body.printing-resume #resume-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+  /* Printable pages (invoice #100, monthly report #110, certificates #76). */
+  body.printing-area * {
+    visibility: hidden;
+  }
+  body.printing-area .print-area,
+  body.printing-area .print-area * {
+    visibility: visible;
+  }
+  body.printing-area .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- #20 Urdu */
+/* Urdu letters use Nastaliq; English words, numbers and the logo keep the normal fonts. */
+.font-urdu,
+html[lang="ur"] body {
+  font-family: var(--font-urdu), var(--font-inter), "Jameel Noori Nastaleeq", system-ui, sans-serif;
+}
+html[lang="ur"] body {
+  /* Nastaliq needs taller lines so dots and tails don't collide. */
+  line-height: 2.1;
+}
+html[lang="ur"] :is(h1, h2, h3, .hero-title) {
+  font-family: var(--font-urdu), var(--font-poppins), system-ui, sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+/* Nastaliq hangs below and above the line, so small pills need a little more room. */
+html[lang="ur"] :is(.chip, .badge, .btn, .eyebrow) {
+  line-height: 2.4;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* Pages that are not translated yet still hold English text. In a right-to-left page each
+   paragraph then follows its own language, so English keeps its full stop at the end. */
+html[lang="ur"] :is(p, li, h1, h2, h3, h4, h5, h6, dt, dd, td, th, label, summary, figcaption, blockquote, span, div, a, button) {
+  unicode-bidi: plaintext;
+}
+
+/* Arrows and chevrons point the other way in right-to-left. */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* ---------------------------------------------------------------- #128 low-data mode */
+html.pref-lowdata main img:not(.keep-img),
+html.pref-lowdata .decorative,
+html.pref-lowdata video {
+  display: none !important;
+}
+html.pref-lowdata *,
+html.pref-lowdata *::before,
+html.pref-lowdata *::after {
+  animation: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------------------------------------------------------------- #129 accessibility */
+html.pref-large {
+  font-size: 112.5%;
+}
+html.pref-contrast {
+  --tw-prose-body: #fff;
+}
+html.pref-contrast body,
+html.pref-contrast .text-ink,
+html.pref-contrast .text-muted {
+  color: rgb(var(--c-white)) !important;
+}
+html.pref-contrast .border-line,
+html.pref-contrast .glass-card,
+html.pref-contrast .chip {
+  border-color: rgb(var(--c-line) / 0.55) !important;
+}
+html.pref-contrast :focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 2px;
+}
+html.pref-calm *,
+html.pref-calm *::before,
+html.pref-calm *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.pref-underline a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- #5 light mode helpers */
+/* Show something only in one theme (the sun / moon icons). */
+.only-light {
+  display: none;
+}
+html.theme-light .only-light {
+  display: inline-block;
+}
+html.theme-light .only-dark {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  html:not(.theme-dark) .only-light {
+    display: inline-block;
+  }
+  html:not(.theme-dark) .only-dark {
+    display: none;
+  }
+}
+/* The page and sidebar scrollbars (#1): thin, and in the theme's colours. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-line) / 0.25) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(var(--c-line) / 0.25);
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------- Fix List 2 #9 news ticker */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation-name: ticker-move;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.ticker-paused {
+  animation-play-state: paused;
+}
+@keyframes ticker-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Right-to-left pages: the news runs the other way. */
+html[dir="rtl"] .ticker-track {
+  animation-name: ticker-move-rtl;
+}
+@keyframes ticker-move-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
